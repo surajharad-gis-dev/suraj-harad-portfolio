@@ -15,7 +15,7 @@ export const PROFILE = {
   statLabel: "Geoinformatics · GIS Developer",
   aboutBig:
     "Geospatial Developer and Agricultural Engineer with an M.Tech in Geoinformatics from SIG Pune, former Research Assistant at IIT Bombay, and currently GIS Developer at SoftTech Engineers Ltd.",
-  tldr: "Skilled in ArcGIS, QGIS, Google Earth Engine, PostGIS, Python, React, JavaScript, .NET, and cloud integration — combining field-grounded agricultural engineering with geospatial AI and scalable software.",
+  tldr: "Skilled in ArcGIS Enterprise, ArcGIS Server, ArcGIS Portal, ArcGIS Online, StoryMaps, GeoServer, spatial data publishing, Google Earth Engine, PostGIS, Python automation, React, JavaScript, .NET, and cloud integration — combining field-grounded agricultural engineering with geospatial AI and scalable software.",
   avatarUrl: "/assets/profile.jpg",
   email: "surajharad03@gmail.com",
   phone: "+91 8007246406",
@@ -26,7 +26,7 @@ export const PROFILE = {
 };
 
 // Exact chronological progression:
-// 1. DBSKKV Dapoli -> 2. IIT Bombay -> 3. SIG Pune -> 4. SoftTech Engineers -> 5. SDC AI Advisory
+// 1. DBSKKV Dapoli -> 2. IIT Bombay -> 3. SIG Pune -> 4. SoftTech Engineers -> 5. SDC AI Crop Advisory
 export const JOURNEY = [
   {
     id: "dbskkv-dapoli",
@@ -71,36 +71,55 @@ export const JOURNEY = [
       "Completed M.Tech in Geoinformatics — specializing in Remote Sensing, Spatial Databases, WebGIS, Google Earth Engine, and Geospatial AI.",
     desc: "Combined an Agricultural Engineering background with advanced Geoinformatics, satellite image processing, spatial database engineering, and WebGIS development.",
     points: [
-      "Trained across ArcGIS, QGIS, Google Earth Engine, PostGIS, coordinate reference systems, and multi-spectral satellite analytics.",
+      "Trained across ArcGIS Enterprise, ArcGIS Online, StoryMaps, GeoServer, Google Earth Engine, PostGIS, Python automation, and multi-spectral satellite analytics.",
       "Applied geospatial software development and remote sensing modeling to real-world agricultural and environmental monitoring challenges.",
     ],
-    stack: ["ArcGIS", "QGIS", "Google Earth Engine", "PostGIS", "Python", "Remote Sensing"],
+    stack: [
+      "GeoServer",
+      "ArcGIS Online",
+      "StoryMaps",
+      "Python Automation",
+      "Google Earth Engine",
+      "PostGIS",
+      "Remote Sensing",
+    ],
   },
   {
     id: "softtech-engineers",
     step: "04",
     period: "Current Role",
-    location: "Thane / Maharashtra",
+    location: "Pune, Maharashtra",
     role: "GIS Developer",
     org: "SoftTech Engineers Ltd.",
     summary:
-      "Working as a GIS Developer building WebGIS applications, spatial databases, .NET & Python backends, React/JavaScript interfaces, and cloud-integrated systems.",
-    desc: "Developing scalable enterprise GIS solutions integrating mapping engines, relational spatial databases, full-stack APIs, and cloud services.",
+      "Working as a GIS Developer in Pune — managing ArcGIS Enterprise, ArcGIS Server, Portal map/feature service publishing, spatial databases, and WebGIS applications.",
+    desc: "Developing scalable enterprise GIS solutions integrating ArcGIS Enterprise, ArcGIS Server, Portal for ArcGIS data publishing, spatial databases, and full-stack WebGIS services.",
     points: [
-      "Develop interactive WebGIS modules and spatial workflows using ArcGIS, QGIS, React, and JavaScript.",
+      "Publish, configure, and manage geospatial datasets and map/feature services on ArcGIS Enterprise, ArcGIS Server, and ArcGIS Portal.",
+      "Develop interactive WebGIS modules and spatial workflows using ArcGIS, React, and JavaScript.",
       "Build backend services, spatial queries, and system integrations across .NET, Python, PostGIS, and cloud infrastructure.",
     ],
-    stack: ["ArcGIS", "QGIS", "PostGIS", ".NET", "Python", "React", "JavaScript", "Cloud"],
+    stack: [
+      "ArcGIS Enterprise",
+      "ArcGIS Server",
+      "ArcGIS Portal",
+      "Data Publishing",
+      "PostGIS",
+      ".NET",
+      "Python",
+      "React",
+      "JavaScript",
+    ],
   },
   {
     id: "sdc-ai-advisory",
     step: "05",
     period: "Independent Flagship Build",
     location: "Built Independently",
-    role: "SDC AI Advisory Project",
+    role: "SDC AI Crop Advisory",
     org: "Personal GeoAI & Precision Agriculture Platform",
     summary:
-      "Independently architected and built end-to-end solely from field experience, M.Tech Geoinformatics expertise, and GIS Developer skills — fusing Spatial Data Cubes with vernacular AI.",
+      "Built by me with the help of AI — combining field experience, M.Tech Geoinformatics expertise, and GIS Developer skills to fuse Spatial Data Cubes with vernacular AI.",
     desc: "A standalone Spatial Data Cube (SDC) decision-support platform for Beed district combining 4 satellite sensors, deterministic FAO-56 agronomy, verified ICAR/MPKV pesticide calculations, and Marathi/Hindi/English AI advisory.",
     points: [
       "Built the Azure Zarr Spatial Data Cube query engine (Sentinel-1 SAR, Sentinel-2, Landsat-8 LST, MODIS) using FastAPI, xarray, rioxarray, PyProj, and Shapely.",
@@ -131,7 +150,7 @@ export const MODULES = [
     subtitle: "Multi-sensor xarray & Azure Zarr slicing for Beed district",
     summary:
       "Fuses Sentinel-2 Optical (NDVI/EVI/LSWI), Sentinel-1 C-Band SAR Radar (DpRVI/VH/VV), Landsat-8 Thermal (LST), and MODIS into cloud-native Zarr cubes with sub-second point and polygon queries.",
-    image_url: "/assets/bento-geoai.jpg",
+    image_url: "/assets/module-cube.jpg",
     theme: "dark",
     year: "SDC Core",
     tag: "GIS · Earth Observation",
@@ -170,7 +189,7 @@ export const MODULES = [
     subtitle: "Deterministic agronomic calculation before AI phrasing",
     summary:
       "Converts spectral indices into actionable farming metrics using soil-calibrated LSWI dry thresholds, sowing-aligned FAO-56 Kc water demand, and daily soil water balance forecasts.",
-    image_url: "/assets/flagship-geoai.jpg",
+    image_url: "/assets/module-rules.jpg",
     theme: "light",
     year: "Agronomy v2",
     tag: "Agronomy · Rules",
@@ -198,7 +217,8 @@ export const MODULES = [
     subtitle: "Marathi, Hindi & English advisory with 1-tap clickable pills",
     summary:
       "Pairs Mistral AI and Google Gemini with strict jargon filtering, multimodal leaf photo diagnosis, Web Speech voice input, and inline interactive diagnostic pill buttons.",
-    image_url: "/assets/hero-geoai.jpg",
+    image_url: "",
+    visualType: "kisan-ai",
     theme: "dark",
     year: "AI Layer",
     tag: "GeoAI · Conversational",
@@ -235,7 +255,7 @@ export const MODULES = [
     subtitle: "Verified plant protection dosages & Beed APMC market calculator",
     summary:
       "Prevents dosage hallucinations with a normalized SQLite CIB&RC / MPKV Rahuri pesticide database alongside Beed APMC commodity rates and GOI-MRP NPK fertilizer math.",
-    image_url: "/assets/pro-geoai.jpg",
+    image_url: "/assets/module-mandi.jpg",
     theme: "light",
     year: "Agri-Data",
     tag: "SQLite · Advisory",
@@ -263,7 +283,7 @@ export const MODULES = [
     subtitle: "ArcGIS field boundary sketching & mobile-first PWA",
     summary:
       "Interactive ArcGIS Maps SDK point/polygon boundary tools, OTP farmer auth with SQLite cloud sync, farm expense ledger, and Capacitor Android packaging.",
-    image_url: "/assets/infographic-geoai.jpg",
+    image_url: "/assets/module-webgis.jpg",
     theme: "dark",
     year: "Frontend & Mobile",
     tag: "WebGIS · PWA",
@@ -292,8 +312,13 @@ export const STACK_GROUPS = [
     label: "GIS & Remote Sensing",
     icon: "Globe",
     items: [
-      { name: "ArcGIS", match: ["ArcGIS"] },
-      { name: "QGIS", match: ["ArcGIS", "Sentinel-2"] },
+      { name: "ArcGIS Enterprise", match: ["ArcGIS"] },
+      { name: "ArcGIS Server", match: ["ArcGIS"] },
+      { name: "ArcGIS Portal", match: ["ArcGIS"] },
+      { name: "ArcGIS Online", match: ["ArcGIS"] },
+      { name: "StoryMaps", match: ["ArcGIS"] },
+      { name: "GeoServer", match: ["ArcGIS", "Sentinel-2"] },
+      { name: "Spatial Data Publishing", match: ["ArcGIS"] },
       { name: "Google Earth Engine", match: ["Sentinel-2", "Landsat-8 LST"] },
       { name: "Sentinel-1 SAR", match: ["Sentinel-1 SAR"] },
       { name: "Sentinel-2", match: ["Sentinel-2"] },
@@ -317,6 +342,7 @@ export const STACK_GROUPS = [
     icon: "Server",
     items: [
       { name: "Python", match: ["Python"] },
+      { name: "Python Automation", match: ["Python"] },
       { name: "FastAPI", match: ["FastAPI"] },
       { name: ".NET", match: ["FastAPI"] },
       { name: "Azure Zarr", match: ["Azure Zarr"] },
@@ -363,8 +389,8 @@ export const FOCUS_AREAS = [
     desc: "Multi-sensor satellite analytics, SAR + optical fusion, and spatial data cubes.",
   },
   {
-    title: "WebGIS Development",
-    desc: "Interactive ArcGIS, QGIS, and PostGIS web mapping applications at scale.",
+    title: "WebGIS & ArcGIS Enterprise",
+    desc: "ArcGIS Enterprise, Server, Portal data publishing, and PostGIS web mapping.",
   },
   {
     title: "AI Agri Advisory",

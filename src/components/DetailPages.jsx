@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowUpRight, Mail } from "lucide-react";
 import { JOURNEY, MODULES } from "../data/projectData";
 import Header from "./Header";
 import { DetailMarkdown, FadeUp, ParallaxFrame } from "./MotionPrimitives";
+import { KisanAIPreview } from "./ModuleVisual";
 import { Footer } from "./Sections";
 
 function SectionBlock({ title, children, className = "" }) {
@@ -42,7 +43,7 @@ export function ProjectDetailPage({ profile }) {
           to="/#work"
           className="inline-flex items-center gap-2 font-display text-base font-800 uppercase tracking-[0.01em] text-ink transition-colors hover:text-accent sm:text-lg"
         >
-          <ArrowLeft size={20} strokeWidth={2.5} className="text-accent" /> Back to SDC AI Project
+          <ArrowLeft size={20} strokeWidth={2.5} className="text-accent" /> Back to SDC AI Crop Advisory
         </Link>
 
         {!mod ? (
@@ -73,13 +74,17 @@ export function ProjectDetailPage({ profile }) {
               </p>
             )}
 
-            {mod.image_url && (
-              <ParallaxFrame className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-2xl border border-line bg-graphite">
-                <img
-                  src={mod.image_url}
-                  alt={mod.title}
-                  className="aspect-[4/3] w-full object-cover object-top"
-                />
+            {(mod.image_url || mod.visualType === "kisan-ai") && (
+              <ParallaxFrame className="mx-auto mt-10 aspect-[4/3] max-w-4xl overflow-hidden rounded-2xl border border-line bg-graphite">
+                {mod.visualType === "kisan-ai" ? (
+                  <KisanAIPreview interactive />
+                ) : (
+                  <img
+                    src={mod.image_url}
+                    alt={mod.title}
+                    className="h-full w-full object-cover object-center"
+                  />
+                )}
               </ParallaxFrame>
             )}
 

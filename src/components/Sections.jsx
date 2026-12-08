@@ -34,6 +34,7 @@ import {
   SplitHeading,
   useReduced,
 } from "./MotionPrimitives";
+import { KisanAIPreview } from "./ModuleVisual";
 
 const initials = (title = "") =>
   title
@@ -95,7 +96,7 @@ export function JourneySection({ items = JOURNEY }) {
       <SplitHeading text="The journey so far" accent={[3]} />
       <p className="mt-5 max-w-2xl text-base text-ink/65">
         From Agricultural Engineering at DBSKKV Dapoli, to IIT Bombay, M.Tech in Geoinformatics,
-        GIS Development at SoftTech Engineers Ltd., and building the independent SDC AI Advisory
+        GIS Development at SoftTech Engineers Ltd., and building the independent SDC AI Crop Advisory
         platform.
       </p>
 
@@ -152,7 +153,7 @@ export function JourneySection({ items = JOURNEY }) {
   );
 }
 
-/* ── 3. SDC AI ADVISORY PROJECT MODULES (Alternating Dark & Light Theme) ──── */
+/* ── 3. SDC AI CROP ADVISORY MODULES (Alternating Dark & Light Theme) ───── */
 function WorkRow({ mod, index }) {
   const reduced = useReduced();
   const reverse = index % 2 === 1;
@@ -197,39 +198,47 @@ function WorkRow({ mod, index }) {
         </FadeUp>
       </div>
 
-      <Link
-        to={`/project/${mod.id}`}
-        className={`group block ${reverse ? "lg:order-1" : ""}`}
-        aria-label={`Open ${mod.title}`}
-      >
-        <ParallaxFrame
-          className={`relative aspect-[4/3] overflow-hidden rounded-2xl border ${
-            light ? "border-black/10 bg-light" : "border-line bg-graphite"
-          }`}
+      {mod.visualType === "kisan-ai" ? (
+        <div className={`group block ${reverse ? "lg:order-1" : ""}`}>
+          <ParallaxFrame className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-line bg-graphite">
+            <KisanAIPreview interactive />
+          </ParallaxFrame>
+        </div>
+      ) : (
+        <Link
+          to={`/project/${mod.id}`}
+          className={`group block ${reverse ? "lg:order-1" : ""}`}
+          aria-label={`Open ${mod.title}`}
         >
-          {mod.image_url ? (
-            <motion.img
-              src={mod.image_url}
-              alt={mod.title}
-              loading="lazy"
-              initial={reduced ? false : { scale: 1.18 }}
-              whileInView={{ scale: 1 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{ duration: 1.2, ease: EASE }}
-              className="h-full w-full object-cover object-top transition-[filter] duration-500 group-hover:brightness-110"
-            />
-          ) : (
-            <div className="grid h-full w-full place-items-center">
-              <span className="font-display text-7xl font-900 text-line">
-                {initials(mod.title)}
-              </span>
-            </div>
-          )}
-          <span className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-accent text-black opacity-0 transition-opacity group-hover:opacity-100">
-            <ArrowUpRight size={18} />
-          </span>
-        </ParallaxFrame>
-      </Link>
+          <ParallaxFrame
+            className={`relative aspect-[4/3] overflow-hidden rounded-2xl border ${
+              light ? "border-black/10 bg-light" : "border-line bg-graphite"
+            }`}
+          >
+            {mod.image_url ? (
+              <motion.img
+                src={mod.image_url}
+                alt={mod.title}
+                loading="lazy"
+                initial={reduced ? false : { scale: 1.18 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ duration: 1.2, ease: EASE }}
+                className="h-full w-full object-cover object-center transition-[filter] duration-500 group-hover:brightness-110"
+              />
+            ) : (
+              <div className="grid h-full w-full place-items-center">
+                <span className="font-display text-7xl font-900 text-line">
+                  {initials(mod.title)}
+                </span>
+              </div>
+            )}
+            <span className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full bg-accent text-black opacity-0 transition-opacity group-hover:opacity-100">
+              <ArrowUpRight size={18} />
+            </span>
+          </ParallaxFrame>
+        </Link>
+      )}
     </article>
   );
 }
@@ -237,12 +246,12 @@ function WorkRow({ mod, index }) {
 export function WorkSection({ projects = MODULES }) {
   return (
     <section id="work" className="wrap py-16 sm:py-24">
-      <SplitHeading text="SDC AI Advisory Project" accent={[2, 3]} />
+      <SplitHeading text="SDC AI Crop Advisory" accent={[2, 3]} />
       <FadeUp>
         <p className="mt-5 max-w-2xl text-[17px] leading-relaxed text-ink/70">
-          Independently built by me using agricultural field knowledge, M.Tech Geoinformatics
-          expertise, and full-stack GIS engineering — uniting multi-sensor satellite data cubes with
-          vernacular Kisan AI.
+          Built by me with the help of AI, combining agricultural field knowledge, M.Tech
+          Geoinformatics expertise, and full-stack GIS engineering — uniting multi-sensor
+          satellite data cubes with vernacular Kisan AI.
         </p>
       </FadeUp>
       <div className="mt-10">
@@ -365,13 +374,17 @@ function SkillModal({ view, setView, onClose }) {
                 className="group flex items-center gap-4 rounded-lg p-3 transition-colors hover:bg-graphite"
               >
                 <div className="aspect-[4/3] w-24 shrink-0 overflow-hidden rounded-lg border border-line bg-graphite">
-                  {mod.image_url && (
-                    <img
-                      src={mod.image_url}
-                      alt=""
-                      className="h-full w-full object-cover object-top"
-                      loading="lazy"
-                    />
+                  {mod.visualType === "kisan-ai" ? (
+                    <KisanAIPreview compact interactive={false} />
+                  ) : (
+                    mod.image_url && (
+                      <img
+                        src={mod.image_url}
+                        alt=""
+                        className="h-full w-full object-cover object-center"
+                        loading="lazy"
+                      />
+                    )
                   )}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -402,7 +415,7 @@ export function StackSection() {
     <section id="skills" className="wrap py-16 sm:py-24">
       <SplitHeading text="Technical stack" accent={[1]} />
       <p className="mt-5 max-w-lg text-base text-ink/65">
-        Click any underlined technology to inspect the SDC AI Advisory modules where it is used.
+        Click any underlined technology to inspect the SDC AI Crop Advisory modules where it is used.
       </p>
 
       <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

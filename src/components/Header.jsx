@@ -14,7 +14,7 @@ const MOBILE_LINKS = [
   { href: "/#top", label: "Home" },
   { href: "/#about", label: "About" },
   { href: "/#journey", label: "Journey (1 → 5)" },
-  { href: "/#work", label: "SDC AI Advisory Project" },
+  { href: "/#work", label: "SDC AI Crop Advisory" },
   { href: "/#skills", label: "Technical Stack" },
   { href: "/#focus", label: "Core Expertise" },
   { href: "/#contact", label: "Contact" },
